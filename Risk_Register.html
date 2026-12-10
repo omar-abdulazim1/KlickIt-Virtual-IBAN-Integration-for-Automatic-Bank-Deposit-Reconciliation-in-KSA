@@ -408,14 +408,14 @@
           </tr>
           <tr>
             <td>S3-R08</td>
-            <td>The partial-payment Checkout correction introduces a regression</td>
-            <td>If the small correction that removes the full-amount restriction changes session or amount validation incorrectly, then full or partial payments may fail, resulting in limited rework before the final demo.</td>
+            <td>The partial-payment fix may affect other Checkout payment results</td>
+            <td>If the change that allows a parent to pay part of an invoice affects the existing Checkout amount or session rules, then full payments, remaining balances or payment statuses may be processed incorrectly, resulting in incorrect information for the parent and additional correction work.</td>
             <td>Technical: Quality</td>
             <td class="number">0.3</td>
             <td class="number">0.4</td>
             <td class="risk-score low">0.12</td>
             <td>Mitigate</td>
-            <td>Make the fix depend on partial-payment processing and the Checkout update, then retest full and partial payments and verify remaining balance and session status.</td>
+            <td>Test the corrected Checkout flow with full and partial payments, confirm the paid amount and remaining balance, keep the session active after a partial payment and verify the Paid and Partially Paid statuses before acceptance.</td>
             <td>Closed</td>
           </tr>
         </tbody></table></div>
