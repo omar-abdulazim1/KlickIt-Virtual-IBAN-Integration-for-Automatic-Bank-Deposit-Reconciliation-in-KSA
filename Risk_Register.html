@@ -40,18 +40,42 @@
         </tr></thead><tbody>
           <tr>
             <td>S1-R01</td>
+            <td>School import data is of poor quality</td>
+            <td>If school student and parent data contains missing, duplicate or incorrectly formatted records, then imports and Virtual IBAN assignment will fail or require correction, resulting in delayed invoicing and dashboard work.</td>
+            <td>External: Customer</td>
+            <td class="number">3</td>
+            <td class="number">4</td>
+            <td class="risk-score medium">12</td>
+            <td>Mitigate</td>
+            <td>Use the approved Excel template, validate rows during S1-02 and S1-26, show row-level errors, reject duplicates and require corrected data before Virtual IBAN and invoice work continues.</td>
+            <td>Closed</td>
+          </tr>
+          <tr>
+            <td>S1-R02</td>
             <td>Provider documentation or sandbox access is late</td>
             <td>If the selected provider delays API documentation, sandbox access or credentials, then Virtual IBAN creation cannot be validated against the provider, resulting in delayed Sprint 1 work and reduced integration evidence.</td>
             <td>External: Subcontractors and suppliers</td>
             <td class="number">2</td>
-            <td class="number">4</td>
-            <td class="risk-score medium">8</td>
+            <td class="number">5</td>
+            <td class="risk-score medium">10</td>
             <td>Mitigate</td>
             <td>Request access before provider-dependent work, use the approved provider mock for S1-03 and related tests, follow up at stand-ups and escalate a missed response date.</td>
             <td>Closed</td>
           </tr>
           <tr>
-            <td>S1-R02</td>
+            <td>S1-R03</td>
+            <td>Regulatory or data protection noncompliance</td>
+            <td>If the import, National ID search, Virtual IBAN or supplier-data work does not protect student, parent and financial data or follow Saudi banking requirements, then the customer or provider may reject the solution, resulting in rework and delay.</td>
+            <td>External: Regulatory</td>
+            <td class="number">2</td>
+            <td class="number">4</td>
+            <td class="risk-score medium">8</td>
+            <td>Avoid</td>
+            <td>Use provider-approved APIs, mask National IDs, protect credentials, restrict access by role and share only synthetic supplier data.</td>
+            <td>Closed</td>
+          </tr>
+          <tr>
+            <td>S1-R04</td>
             <td>AnalyticsPro data template is late or does not fit the Virtual IBAN data</td>
             <td>If the supplier template is late or cannot hold the required reconciliation fields, then the team cannot return the filled template on time, resulting in supplier delay and mapping rework.</td>
             <td>External: Subcontractors and suppliers</td>
@@ -63,7 +87,7 @@
             <td>Closed</td>
           </tr>
           <tr>
-            <td>S1-R03</td>
+            <td>S1-R05</td>
             <td>Customer decisions on payment methods and notifications are late</td>
             <td>If the customer does not confirm the enabled payment methods and notification channel during Sprint 1, then later implementation decisions remain unresolved, resulting in rework or reduced later-sprint scope.</td>
             <td>External: Customer</td>
@@ -75,19 +99,7 @@
             <td>Closed</td>
           </tr>
           <tr>
-            <td>S1-R04</td>
-            <td>School import data is of poor quality</td>
-            <td>If school student and parent data contains missing, duplicate or incorrectly formatted records, then imports and Virtual IBAN assignment will fail or require correction, resulting in delayed invoicing and dashboard work.</td>
-            <td>External: Customer</td>
-            <td class="number">2</td>
-            <td class="number">3</td>
-            <td class="risk-score medium">6</td>
-            <td>Mitigate</td>
-            <td>Use the approved Excel template, validate rows during S1-02 and S1-26, show row-level errors, reject duplicates and require corrected data before Virtual IBAN and invoice work continues.</td>
-            <td>Closed</td>
-          </tr>
-          <tr>
-            <td>S1-R05</td>
+            <td>S1-R06</td>
             <td>Supplier delivery or demonstration is late</td>
             <td>If AnalyticsPro misses its Sprint 1 template, roadmap or workbook commitments, then supplier acceptance will be delayed, resulting in missing inputs for later reporting work.</td>
             <td>External: Subcontractors and suppliers</td>
@@ -99,43 +111,19 @@
             <td>Closed</td>
           </tr>
           <tr>
-            <td>S1-R06</td>
-            <td>Regulatory or data protection noncompliance</td>
-            <td>If the import, National ID search, Virtual IBAN or supplier-data work does not protect student, parent and financial data or follow Saudi banking requirements, then the customer or provider may reject the solution, resulting in rework and delay.</td>
-            <td>External: Regulatory</td>
-            <td class="number">1</td>
-            <td class="number">5</td>
-            <td class="risk-score low">5</td>
-            <td>Avoid</td>
-            <td>Use provider-approved APIs, mask National IDs, protect credentials, restrict access by role and share only synthetic supplier data.</td>
-            <td>Closed</td>
-          </tr>
-          <tr>
             <td>S1-R07</td>
-            <td>Student payment data shared with the supplier is exposed</td>
-            <td>If real student, parent, payment or bank data is placed in the supplier template, then sensitive data will be exposed, resulting in a data-protection breach and customer rejection.</td>
-            <td>External: Regulatory</td>
+            <td>A team member is unavailable</td>
+            <td>If a team member is unavailable during Sprint 1, then role-specific development, supplier or document tasks will be delayed, resulting in a late Sprint 1 review.</td>
+            <td>Organizational: Resources</td>
             <td class="number">1</td>
             <td class="number">5</td>
             <td class="risk-score low">5</td>
-            <td>Avoid</td>
-            <td>Use generated identifiers and synthetic amounts only, remove names, National IDs and real bank references and review every shared file.</td>
+            <td>Mitigate</td>
+            <td>Share task knowledge in planning and stand-ups, keep both developers familiar with the flow and maintain concise handover notes.</td>
             <td>Closed</td>
           </tr>
           <tr>
             <td>S1-R08</td>
-            <td>Ready sandbox test data is available (opportunity)</td>
-            <td>If the provider sandbox includes suitable test data, then less time will be needed to prepare later integration cases, resulting in faster validation.</td>
-            <td>Technical: Technology</td>
-            <td class="number">2</td>
-            <td class="number">2</td>
-            <td class="risk-score low">4</td>
-            <td>Enhance</td>
-            <td>Request the provider test dataset with sandbox access and preserve approved cases for later integration testing.</td>
-            <td>Closed</td>
-          </tr>
-          <tr>
-            <td>S1-R09</td>
             <td>Story effort is underestimated</td>
             <td>If the first sprint estimates do not reflect the actual effort of the small school-interface scope, then some tasks may exceed plan, resulting in local rescheduling before the Sprint 1 review.</td>
             <td>Project management: Estimating</td>
@@ -147,39 +135,51 @@
             <td>Closed</td>
           </tr>
           <tr>
-            <td>S1-R10</td>
-            <td>A team member is unavailable</td>
-            <td>If a team member is unavailable during Sprint 1, then role-specific development, supplier or document tasks will be delayed, resulting in a late Sprint 1 review.</td>
-            <td>Organizational: Resources</td>
-            <td class="number">1</td>
-            <td class="number">3</td>
-            <td class="risk-score low">3</td>
-            <td>Mitigate</td>
-            <td>Share task knowledge in planning and stand-ups, keep both developers familiar with the flow and maintain concise handover notes.</td>
-            <td>Closed</td>
-          </tr>
-          <tr>
-            <td>S1-R11</td>
+            <td>S1-R09</td>
             <td>Customer review after the demo is slow</td>
             <td>If the customer takes longer than planned to review the Sprint 1 demonstration, then backlog feedback will be delayed, resulting in later Sprint 2 prioritization.</td>
             <td>External: Customer</td>
             <td class="number">1</td>
-            <td class="number">3</td>
-            <td class="risk-score low">3</td>
+            <td class="number">4</td>
+            <td class="risk-score low">4</td>
             <td>Mitigate</td>
             <td>Share the demo agenda and acceptance criteria before the review, prepare acceptance evidence and record feedback immediately after the demo.</td>
             <td>Closed</td>
           </tr>
           <tr>
-            <td>S1-R12</td>
+            <td>S1-R10</td>
             <td>Poor fit with existing KlickIt capabilities</td>
             <td>If existing authentication, invoicing or student-account capabilities do not fit the approved Sprint 1 flow, then limited additional platform changes will be required, resulting in rework.</td>
             <td>Technical: Complexity and interfaces</td>
             <td class="number">1</td>
-            <td class="number">3</td>
-            <td class="risk-score low">3</td>
+            <td class="number">4</td>
+            <td class="risk-score low">4</td>
             <td>Mitigate</td>
             <td>Confirm the existing interfaces before implementation, reuse current modules and keep changes inside the approved scope.</td>
+            <td>Closed</td>
+          </tr>
+          <tr>
+            <td>S1-R11</td>
+            <td>Student payment data shared with the supplier is exposed</td>
+            <td>If real student, parent, payment or bank data is placed in the supplier template, then sensitive data will be exposed, resulting in a data-protection breach and customer rejection.</td>
+            <td>External: Regulatory</td>
+            <td class="number">1</td>
+            <td class="number">3</td>
+            <td class="risk-score low">3</td>
+            <td>Avoid</td>
+            <td>Use generated identifiers and synthetic amounts only, remove names, National IDs and real bank references and review every shared file.</td>
+            <td>Closed</td>
+          </tr>
+          <tr>
+            <td>S1-R12</td>
+            <td>Ready sandbox test data is available (opportunity)</td>
+            <td>If the provider sandbox includes suitable test data, then less time will be needed to prepare later integration cases, resulting in faster validation.</td>
+            <td>Technical: Technology</td>
+            <td class="number">1</td>
+            <td class="number">3</td>
+            <td class="risk-score low">3</td>
+            <td>Enhance</td>
+            <td>Request the provider test dataset with sandbox access and preserve approved cases for later integration testing.</td>
             <td>Closed</td>
           </tr>
           <tr>
@@ -188,8 +188,8 @@
             <td>If the supplier SOW omits scope, dates or acceptance responsibilities, then supplier obligations may be disputed, resulting in rework or late delivery.</td>
             <td>Project management: Planning</td>
             <td class="number">1</td>
-            <td class="number">3</td>
-            <td class="risk-score low">3</td>
+            <td class="number">2</td>
+            <td class="risk-score low">2</td>
             <td>Avoid</td>
             <td>Complete S1-21 with scope, dates, acceptance criteria and change control, and obtain both approvals before acceptance.</td>
             <td>Closed</td>
@@ -200,8 +200,8 @@
             <td>If the selected provider requires an unplanned paid sandbox or API plan, then approval or provider replacement will be required, resulting in a small cost or limited rework.</td>
             <td>Organizational: Funding</td>
             <td class="number">1</td>
-            <td class="number">2</td>
-            <td class="risk-score low">2</td>
+            <td class="number">1</td>
+            <td class="risk-score low">1</td>
             <td>Accept</td>
             <td>Monitor provider terms and obtain approval before committing an unbudgeted fee.</td>
             <td>Closed</td>
@@ -227,9 +227,9 @@
             <td>Payment session is linked to the wrong student or invoice</td>
             <td>If the active Checkout session is linked to the wrong student or selected invoice, then a parent payment may update the wrong balance, resulting in incorrect financial records and rework.</td>
             <td>Technical: Requirements</td>
-            <td class="number">2</td>
+            <td class="number">3</td>
             <td class="number">4</td>
-            <td class="risk-score medium">8</td>
+            <td class="risk-score medium">12</td>
             <td>Mitigate</td>
             <td>Enforce one active payment session, bind it to the selected student and invoice, validate the paymentIntentId and test sequential payments for linked students before acceptance.</td>
             <td>Closed</td>
@@ -240,14 +240,26 @@
             <td>If AnalyticsPro calculates reconciled amounts or outstanding balances differently from the approved rules, then the supplier reports will disagree with project records, resulting in rejection and rework.</td>
             <td>Technical: Quality</td>
             <td class="number">2</td>
-            <td class="number">4</td>
-            <td class="risk-score medium">8</td>
+            <td class="number">5</td>
+            <td class="risk-score medium">10</td>
             <td>Mitigate</td>
             <td>Confirm field mapping in S2-21, provide expected totals, validate the draft in S2-23 and accept the final workbook only when all figures agree.</td>
             <td>Closed</td>
           </tr>
           <tr>
             <td>S2-R03</td>
+            <td>Regulatory or data protection noncompliance</td>
+            <td>If the parent interface, Checkout, history or supplier files expose financial or personal data or violate Saudi banking requirements, then the customer may reject the solution, resulting in rework and delay.</td>
+            <td>External: Regulatory</td>
+            <td class="number">2</td>
+            <td class="number">4</td>
+            <td class="risk-score medium">8</td>
+            <td>Avoid</td>
+            <td>Restrict parent access to linked students, mask sensitive data, protect provider credentials and use synthetic supplier data.</td>
+            <td>Closed</td>
+          </tr>
+          <tr>
+            <td>S2-R04</td>
             <td>Supplier delivery or demonstration is late</td>
             <td>If AnalyticsPro misses the field-mapping, draft or corrected workbook dates, then supplier acceptance may not finish before the Sprint 2 review, resulting in a delayed demo or missing report evidence.</td>
             <td>External: Subcontractors and suppliers</td>
@@ -259,51 +271,39 @@
             <td>Closed</td>
           </tr>
           <tr>
-            <td>S2-R04</td>
-            <td>Regulatory or data protection noncompliance</td>
-            <td>If the parent interface, Checkout, history or supplier files expose financial or personal data or violate Saudi banking requirements, then the customer may reject the solution, resulting in rework and delay.</td>
-            <td>External: Regulatory</td>
-            <td class="number">1</td>
-            <td class="number">5</td>
-            <td class="risk-score low">5</td>
-            <td>Avoid</td>
-            <td>Restrict parent access to linked students, mask sensitive data, protect provider credentials and use synthetic supplier data.</td>
-            <td>Closed</td>
-          </tr>
-          <tr>
             <td>S2-R05</td>
-            <td>Student payment data shared with the supplier is exposed</td>
-            <td>If real student, parent, payment or bank data is used in the supplier report workbook, then sensitive data will be exposed, resulting in a data-protection breach and rejection of the deliverable.</td>
-            <td>External: Regulatory</td>
-            <td class="number">1</td>
-            <td class="number">5</td>
-            <td class="risk-score low">5</td>
-            <td>Avoid</td>
-            <td>Use synthetic records only, inspect the dataset and final workbook and remove names, National IDs and real bank references.</td>
-            <td>Closed</td>
-          </tr>
-          <tr>
-            <td>S2-R06</td>
             <td>A team member is unavailable</td>
             <td>If a team member is unavailable during Sprint 2, then tightly sequenced Checkout, supplier or review tasks will be delayed, resulting in a late Sprint 2 completion.</td>
             <td>Organizational: Resources</td>
             <td class="number">1</td>
-            <td class="number">3</td>
-            <td class="risk-score low">3</td>
+            <td class="number">4</td>
+            <td class="risk-score low">4</td>
             <td>Mitigate</td>
             <td>Share knowledge during planning and stand-ups, keep both developers familiar with Checkout and maintain supplier and document handover notes.</td>
             <td>Closed</td>
           </tr>
           <tr>
-            <td>S2-R07</td>
+            <td>S2-R06</td>
             <td>Customer review after the demo is slow</td>
             <td>If the customer takes longer than planned to review the Sprint 2 demonstration, then Sprint 3 priorities will be confirmed late, resulting in delayed integration planning.</td>
             <td>External: Customer</td>
             <td class="number">1</td>
-            <td class="number">3</td>
-            <td class="risk-score low">3</td>
+            <td class="number">4</td>
+            <td class="risk-score low">4</td>
             <td>Mitigate</td>
             <td>Share the demo agenda and acceptance criteria before November 24 and record feedback immediately after the review.</td>
+            <td>Closed</td>
+          </tr>
+          <tr>
+            <td>S2-R07</td>
+            <td>Student payment data shared with the supplier is exposed</td>
+            <td>If real student, parent, payment or bank data is used in the supplier report workbook, then sensitive data will be exposed, resulting in a data-protection breach and rejection of the deliverable.</td>
+            <td>External: Regulatory</td>
+            <td class="number">1</td>
+            <td class="number">3</td>
+            <td class="risk-score low">3</td>
+            <td>Avoid</td>
+            <td>Use synthetic records only, inspect the dataset and final workbook and remove names, National IDs and real bank references.</td>
             <td>Closed</td>
           </tr>
         </tbody></table></div>
@@ -327,9 +327,9 @@
             <td>Bank-confirmed credits are matched or reconciled incorrectly</td>
             <td>If a bank or payment provider confirmation for a full, partial, duplicate or excess credit is verified but matched to the wrong Virtual IBAN, student account, payment session or invoice, then KlickIt will update the wrong balance, resulting in incorrect school and parent reconciliation records.</td>
             <td>Technical: Requirements</td>
-            <td class="number">2</td>
+            <td class="number">3</td>
             <td class="number">5</td>
-            <td class="risk-score medium">10</td>
+            <td class="risk-score high">15</td>
             <td>Mitigate</td>
             <td>Match every verified bank or provider confirmation by Virtual IBAN, active payment session and unique provider transaction ID, implement the full and partial-payment rules and test duplicate and excess-credit confirmations before synchronizing records.</td>
             <td>Closed</td>
@@ -340,8 +340,8 @@
             <td>If provider credit notifications are delayed, duplicated or lost, then verified payments will not be reconciled on time, resulting in outdated Checkout, school and parent balances.</td>
             <td>Technical: Performance and reliability</td>
             <td class="number">2</td>
-            <td class="number">4</td>
-            <td class="risk-score medium">8</td>
+            <td class="number">5</td>
+            <td class="risk-score medium">10</td>
             <td>Mitigate</td>
             <td>Verify notifications in S3-DEV-03, enforce unique transaction IDs, support statement recovery where available and test delayed, duplicate and missed events.</td>
             <td>Closed</td>
@@ -352,8 +352,8 @@
             <td>If related invoice, balance, history and dashboard updates do not complete together, then school and parent users may see different results, resulting in incorrect decisions and rework.</td>
             <td>Technical: Quality</td>
             <td class="number">2</td>
-            <td class="number">4</td>
-            <td class="risk-score medium">8</td>
+            <td class="number">5</td>
+            <td class="risk-score medium">10</td>
             <td>Mitigate</td>
             <td>Apply related updates as one recoverable operation, make S3-DEV-08 depend on reconciliation and Checkout status and verify both interfaces against the same transactions.</td>
             <td>Closed</td>
@@ -363,59 +363,59 @@
             <td>Regulatory or data protection noncompliance</td>
             <td>If provider notifications, audit logs, payment records or synchronized views expose sensitive data or violate Saudi banking requirements, then the customer may reject the final solution, resulting in rework and delayed acceptance.</td>
             <td>External: Regulatory</td>
-            <td class="number">1</td>
-            <td class="number">5</td>
-            <td class="risk-score low">5</td>
+            <td class="number">2</td>
+            <td class="number">4</td>
+            <td class="risk-score medium">8</td>
             <td>Avoid</td>
             <td>Verify provider security mechanisms, restrict access by role, mask sensitive values and keep unnecessary personal or banking data out of audit logs.</td>
             <td>Closed</td>
           </tr>
           <tr>
             <td>S3-R05</td>
-            <td>The partial-payment fix may affect other Checkout payment results</td>
-            <td>If the change that allows a parent to pay part of an invoice affects the existing Checkout amount or session rules, then full payments, remaining balances or payment statuses may be processed incorrectly, resulting in incorrect information for the parent and additional correction work.</td>
-            <td>Technical: Quality</td>
-            <td class="number">2</td>
-            <td class="number">2</td>
-            <td class="risk-score low">4</td>
-            <td>Mitigate</td>
-            <td>Test the corrected Checkout flow with full and partial payments, confirm the paid amount and remaining balance, keep the session active after a partial payment and verify the Paid and Partially Paid statuses before acceptance.</td>
-            <td>Closed</td>
-          </tr>
-          <tr>
-            <td>S3-R06</td>
             <td>A team member is unavailable</td>
             <td>If a team member is unavailable during the final sprint, then tightly linked integration, document or demo tasks will be delayed, resulting in unfinished work before December 10.</td>
             <td>Organizational: Resources</td>
             <td class="number">1</td>
-            <td class="number">3</td>
-            <td class="risk-score low">3</td>
+            <td class="number">5</td>
+            <td class="risk-score low">5</td>
             <td>Mitigate</td>
             <td>Keep both developers familiar with the integration flow, share blockers at every stand-up and maintain current handover notes.</td>
             <td>Closed</td>
           </tr>
           <tr>
-            <td>S3-R07</td>
+            <td>S3-R06</td>
             <td>Customer review after the demo is slow</td>
             <td>If the customer is unavailable or takes longer than planned to review the final demonstration, then final acceptance will be delayed, resulting in late project closure.</td>
             <td>External: Customer</td>
             <td class="number">1</td>
-            <td class="number">3</td>
-            <td class="risk-score low">3</td>
+            <td class="number">5</td>
+            <td class="risk-score low">5</td>
             <td>Mitigate</td>
             <td>Confirm the December 10 review in advance, share the demo sequence and acceptance evidence and record decisions immediately.</td>
             <td>Closed</td>
           </tr>
           <tr>
-            <td>S3-R08</td>
+            <td>S3-R07</td>
             <td>Final demo is blocked by unfinished integration or document updates</td>
             <td>If terminal development or document tasks do not finish by December 9, then the final schedule gate will remain incomplete, resulting in a delayed December 10 demo.</td>
             <td>Project management: Schedule</td>
             <td class="number">1</td>
+            <td class="number">4</td>
+            <td class="risk-score low">4</td>
+            <td>Mitigate</td>
+            <td>Maintain the validated dependency chain, review terminal tasks daily and start the final demo only after the Project Schedule update is complete.</td>
+            <td>Closed</td>
+          </tr>
+          <tr>
+            <td>S3-R08</td>
+            <td>The partial-payment fix may affect other Checkout payment results</td>
+            <td>If the change that allows a parent to pay part of an invoice affects the existing Checkout amount or session rules, then full payments, remaining balances or payment statuses may be processed incorrectly, resulting in incorrect information for the parent and additional correction work.</td>
+            <td>Technical: Quality</td>
+            <td class="number">1</td>
             <td class="number">3</td>
             <td class="risk-score low">3</td>
             <td>Mitigate</td>
-            <td>Maintain the validated dependency chain, review terminal tasks daily and start the final demo only after the Project Schedule update is complete.</td>
+            <td>Test the corrected Checkout flow with full and partial payments, confirm the paid amount and remaining balance, keep the session active after a partial payment and verify the Paid and Partially Paid statuses before acceptance.</td>
             <td>Closed</td>
           </tr>
         </tbody></table></div>
